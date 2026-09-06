@@ -1,0 +1,7 @@
+## Driver manifest for the ARM PrimeCell PL011 UART.
+## Consumed by `poppy resolve` to bind compatibles to a C probe symbol at
+## build time. The claim here is: "this driver handles these `compatible`
+## strings; its probe function is exported as this C symbol."
+
+compatible = ["arm,pl011"]
+probe      = "pl011_probe"

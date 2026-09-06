@@ -1,0 +1,13 @@
+## Example system manifest: "hello world kern".
+##
+## Smallest possible system — one component, the kernel console, printed
+## through by the kernel itself. Milestone 1 target.
+
+name = "hello world kern"
+
+[[component]]
+name    = "console"
+class   = "arm,pl011"
+owner   = "kernel"
+role    = "kernel-console"
+select  = "stdout-path"

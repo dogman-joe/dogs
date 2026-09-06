@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Wrapper so `poppy` can be run from anywhere on PATH.
+# Resolves this script's real location and points PYTHONPATH at the repo root
+# so `python3 -m poppy` finds the module regardless of the caller's cwd.
+
+set -euo pipefail
+
+# Resolve symlinks so PATH-installed via ln -s still works.
+script="${BASH_SOURCE[0]}"
+while [ -L "$script" ]; do
+    dir="$(cd -P "$(dirname "$script")" && pwd)"
+    script="$(readlink "$script")"
+    [[ "$script" != /* ]] && script="$dir/$script"
+done
+repo_root="$(cd -P "$(dirname "$script")/.." && pwd)"
+
+export PYTHONPATH="${repo_root}${PYTHONPATH:+:$PYTHONPATH}"
+# NOTE: we intentionally do NOT set POPPY_TOPDIR here. Poppy discovers the
+# workspace by walking up from cwd (mirroring west). If you want to override
+# that, export POPPY_TOPDIR yourself.
+exec python3 -m poppy "$@"
